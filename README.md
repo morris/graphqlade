@@ -40,7 +40,7 @@ additional concepts and staying close to the "language" used by GraphQL.js.
 
 ## Why?
 
-Existing stacks (e.g. Apollo, GraphQL Tools, TypeGraphQL) are obtrusive in
+Existing stacks (e.g. Apollo, GraphQL Yoga, TypeGraphQL) are obtrusive in
 some ways (high lock-in, missing features) and over-engineered in others,
 while **type-safety** is often a secondary concern rather than a design principle.
 
