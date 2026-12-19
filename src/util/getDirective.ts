@@ -18,7 +18,8 @@ import {
 import { parseDirective } from './parseDirective';
 
 export function getDirective<T>(
-  node: // ExecutableDirectiveLocation:
+  node:
+    // ExecutableDirectiveLocation:
     | OperationDefinitionNode
     | FieldNode
     | FragmentDefinitionNode

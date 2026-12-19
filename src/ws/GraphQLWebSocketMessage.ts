@@ -9,16 +9,10 @@ export type GraphQLWebSocketMessage =
   | CompleteMessage;
 
 export type GraphQLWebSocketServerMessage =
-  | ConnectionAckMessage
-  | NextMessage
-  | ErrorMessage
-  | CompleteMessage;
+  ConnectionAckMessage | NextMessage | ErrorMessage | CompleteMessage;
 
 export type GraphQLWebSocketClientMessage =
-  | ConnectionInitMessage
-  | SubscribeMessage
-  | ErrorMessage
-  | CompleteMessage;
+  ConnectionInitMessage | SubscribeMessage | ErrorMessage | CompleteMessage;
 
 export interface ConnectionInitMessage {
   type: 'connection_init';

@@ -556,6 +556,10 @@ export enum T__DirectiveLocation {
    * Location adjacent to an input object field definition.
    */
   INPUT_FIELD_DEFINITION = 'INPUT_FIELD_DEFINITION',
+  /**
+   * Location adjacent to a directive definition.
+   */
+  DIRECTIVE_DEFINITION = 'DIRECTIVE_DEFINITION',
 }
 
 export const OperationNameToDocument = {

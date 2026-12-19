@@ -622,7 +622,7 @@ export interface R__Schema<TContext> {
    */
   directives?: (
     source: T__Schema,
-    args: Record<string, never>,
+    args: __SchemaDirectivesArgs,
     context: TContext,
     info: GraphQLResolveInfo,
   ) => AsyncResult<Array<T__Directive>>;
@@ -965,6 +965,26 @@ export interface R__Directive<TContext> {
     context: TContext,
     info: GraphQLResolveInfo,
   ) => AsyncResult<Array<T__InputValue>>;
+
+  /**
+   * (Boolean)
+   */
+  isDeprecated?: (
+    source: T__Directive,
+    args: Record<string, never>,
+    context: TContext,
+    info: GraphQLResolveInfo,
+  ) => AsyncResult<boolean>;
+
+  /**
+   * (String)
+   */
+  deprecationReason?: (
+    source: T__Directive,
+    args: Record<string, never>,
+    context: TContext,
+    info: GraphQLResolveInfo,
+  ) => AsyncResult<Maybe<string>>;
 }
 
 export interface ERating {
@@ -1111,6 +1131,10 @@ export interface E__DirectiveLocation {
    * Location adjacent to an input object field definition.
    */
   INPUT_FIELD_DEFINITION: T__DirectiveLocation;
+  /**
+   * Location adjacent to a directive definition.
+   */
+  DIRECTIVE_DEFINITION: T__DirectiveLocation;
 }
 
 export interface TMutation {
@@ -1518,6 +1542,16 @@ export interface T__Directive {
   locations: Array<T__DirectiveLocation>;
 
   args: Array<T__InputValue>;
+
+  /**
+   * (Boolean)
+   */
+  isDeprecated: boolean;
+
+  /**
+   * (String)
+   */
+  deprecationReason?: string;
 }
 
 export interface MutationCreateBossReviewArgs {
@@ -1587,6 +1621,13 @@ export interface SubscriptionNewReviewArgs {
    * (Int)
    */
   limit?: number;
+}
+
+export interface __SchemaDirectivesArgs {
+  /**
+   * (Boolean)
+   */
+  includeDeprecated: boolean;
 }
 
 export interface __TypeFieldsArgs {
@@ -1812,6 +1853,10 @@ export enum T__DirectiveLocation {
    * Location adjacent to an input object field definition.
    */
   INPUT_FIELD_DEFINITION = 'INPUT_FIELD_DEFINITION',
+  /**
+   * Location adjacent to a directive definition.
+   */
+  DIRECTIVE_DEFINITION = 'DIRECTIVE_DEFINITION',
 }
 
 export interface KeyDirective {

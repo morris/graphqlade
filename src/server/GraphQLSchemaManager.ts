@@ -22,12 +22,10 @@ import {
 import { assert, defined, isRecord, mergeResolvers, toError } from '../util';
 
 export type ResolversInput<TContext> =
-  | AnyResolvers<TContext>
-  | AnyResolvers<TContext>[];
+  AnyResolvers<TContext> | AnyResolvers<TContext>[];
 
 export type AnyResolvers<TContext> =
-  | CustomResolvers<TContext>
-  | GeneratedResolvers<TContext>;
+  CustomResolvers<TContext> | GeneratedResolvers<TContext>;
 
 export interface GeneratedResolvers<TContext> {
   __isGeneratedResolvers?: TContext;
@@ -208,8 +206,7 @@ export class GraphQLSchemaManager<TContext> {
   protected setFieldResolvers(
     type: GraphQLObjectType<unknown, TContext> | GraphQLInterfaceType,
     resolver:
-      | ObjectResolver<unknown, TContext>
-      | InterfaceResolver<unknown, TContext>,
+      ObjectResolver<unknown, TContext> | InterfaceResolver<unknown, TContext>,
   ) {
     for (const fieldName of Object.keys(resolver)) {
       if (fieldName.startsWith('__')) continue;
