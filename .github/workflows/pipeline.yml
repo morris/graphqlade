@@ -9,14 +9,13 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [20, 22, 24]
+        node-version: [20, 22, 24, 26]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
-          registry-url: https://registry.npmjs.org
-      - run: npm ci
+      - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: npm run lint
       - run: npm run format-check
       - run: npm run build
@@ -24,24 +23,22 @@ jobs:
       - run: npm run test-coverage
         env:
           CI: true
-      - uses: codecov/codecov-action@v5
+      - uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
         if: ${{ github.ref == 'refs/heads/main' && matrix.node-version == 24 }}
   publish:
     permissions:
+      id-token: write
       contents: read
     if: github.ref == 'refs/heads/main'
     needs: check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 18
-          registry-url: https://registry.npmjs.org
-      - run: npm install
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: npm run build
-      - run: npm publish || echo "Already published"
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - run: npm stage publish || echo "Already published"
