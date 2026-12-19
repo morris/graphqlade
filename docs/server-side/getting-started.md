@@ -34,7 +34,7 @@ import { gql2ts } from 'graphqlade';
 gql2ts({ server: true });
 ```
 
-There are more advanced options which are discussed throughout the Wiki.
+There are more advanced options discussed throughout the documentation.
 Type completion/IntelliSense should be available.
 
 Add an entry under `scripts` of your `package.json`:
@@ -120,10 +120,11 @@ Other frameworks may call `gqlServer.http.execute(req)` and use the result to fo
 For example:
 
 ```sh
-npx ts-node src/start.ts
+npx tsx src/start.ts
 ```
 
-For actual deployments you'll want to follow TypeScript/Node.js best practices, depending on your web server framework.
+For actual deployments you'll want to follow TypeScript/Node.js best practices,
+depending on your web server framework.
 
 ## 9. Iterate on schema and resolvers
 

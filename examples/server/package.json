@@ -5,7 +5,7 @@
   "private": true,
   "license": "ISC",
   "scripts": {
-    "start": "ts-node src/start.ts",
+    "start": "tsx src/start.ts",
     "gql2ts": "node gql2ts.mjs"
   },
   "dependencies": {
@@ -13,7 +13,7 @@
     "graphql": "^16",
     "graphql-scalars": "^1",
     "graphqlade": "../..",
-    "ts-node": "^10"
+    "tsx": "^4"
   },
   "devDependencies": {
     "@types/express": "^4",
