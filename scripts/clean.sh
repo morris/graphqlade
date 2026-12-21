@@ -9,3 +9,6 @@ rm -rf examples/client/package-lock.json
 
 rm -rf examples/react/node_modules
 rm -rf examples/react/package-lock.json
+
+rm -rf test/watchRecursive
+rm -rf test/writeTypeScript
