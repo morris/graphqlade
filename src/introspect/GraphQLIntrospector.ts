@@ -11,7 +11,7 @@ import { assert, isRecord } from '../util';
 export interface GraphQLIntrospectorOptions {
   fetch?: typeof fetch;
 
-  /** @deprecated */
+  /** @deprecated Will be removed */
   request?: IntrospectionRequestFn;
 }
 

@@ -1,6 +1,7 @@
 import { Server } from 'http';
 import { AddressInfo } from 'net';
 
+/** @deprecated Will be removed */
 export function listen(server: Server, port?: number) {
   server.listen(port ?? 0);
 

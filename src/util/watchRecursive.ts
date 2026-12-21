@@ -16,6 +16,7 @@ export interface WatchRecursiveOptions {
   watchers?: Set<FileWatcher>;
 }
 
+/** @deprecated Will be removed from public exports */
 export async function watchRecursive(options: WatchRecursiveOptions) {
   const {
     dirname,

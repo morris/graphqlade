@@ -3,6 +3,7 @@ import { dirname } from 'path';
 
 const { mkdir, writeFile } = fsPromises;
 
+/** @deprecated Will be removed from public exports */
 export async function writeTypeScript(filename: string, code: string) {
   let output = code;
 

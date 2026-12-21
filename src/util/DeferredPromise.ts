@@ -1,3 +1,4 @@
+/** @deprecated Will be removed from public exports */
 export class DeferredPromise<T> implements Promise<T> {
   readonly then: Promise<T>['then'];
   readonly catch: Promise<T>['catch'];

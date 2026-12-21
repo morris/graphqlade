@@ -1,3 +1,4 @@
+/** @deprecated Will be removed from public exports */
 export class LRUCache<TKey, TValue> {
   protected cache: Map<
     TKey,
@@ -16,6 +17,7 @@ export class LRUCache<TKey, TValue> {
 
     if (entry) {
       entry.index = this.index++;
+
       return entry.value;
     }
 

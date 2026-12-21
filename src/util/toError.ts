@@ -1,3 +1,4 @@
+/** @deprecated Will be removed */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function toError(err: any): Error {
   if (
