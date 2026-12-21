@@ -4,8 +4,8 @@ title: Security
 
 # Security
 
-GraphQLade comes with built-in security controls related directly to GraphQL.
-For additional security controls on transport level
+GraphQLade's comes with built-in security controls _specific_ to GraphQL (see below).
+For security controls on transport level
 (e.g. HTTP rate limiting and body parsing),
 consult best practices for the web framework in use.
 
@@ -24,7 +24,7 @@ This control is especially important for schemas where circular operations can b
 
 ## Error masking
 
-Use `resolverErrorHandler` (see below) to mask errors unsafe for clients.
+Use `resolverErrorHandler` (see below) to mask error messages from clients.
 
 ## Example (Express)
 
@@ -43,7 +43,7 @@ const gqlServer = await GraphQLServer.bootstrap<GraphQLContext>({
   resolverErrorHandler(err, source, args, context, info) {
     // ... report error ...
 
-    // return client-safe error
+    // Return client-safe error
     return new Error('Internal server error');
   },
 });

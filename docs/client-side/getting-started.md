@@ -56,7 +56,10 @@ Add an entry under `scripts` of your `package.json`:
 ## 4. Run code generation (in watch mode)
 
 - `npm run gql2ts`
-- OR `npm run gql2ts -- --watch`
+- `npm run gql2ts -- --watch`
+
+Generated operation types should be checked in if you cannot guarantee that
+introspection will be successful at build or development time.
 
 ## 5. Create a GraphQL client
 
@@ -72,6 +75,9 @@ const client = new GraphQLClient({
 });
 
 client.postNamed('Praise').then((data) => console.log(data));
+
+client.postNamed('Unknown'); // Compiler error!
+client.postNamed('Praise').then((data) => data.praize); // Compiler error!
 ```
 
 ## 6. Iterate on user interface

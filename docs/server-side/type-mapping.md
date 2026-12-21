@@ -23,33 +23,55 @@ directive @ts(
 ) on OBJECT | INTERFACE | ENUM | SCALAR
 ```
 
-By creating a _source_ interface `CustomerSource` in TypeScript
-which knows about the `contractIds`, and adding
+For example, given a `DbCustomer` interface representing a customer database record
+(which knows about the flat `contractIds`) and adding
 a mapping via the `@ts` directive, you will _receive_ and _return_
-`CustomerSource` objects instead of `Customer` objects in your resolvers:
+`DbCustomer` objects instead of `Customer` objects in your resolvers:
 
 ```gql
-# In all field resolvers of the "Customer" resolver,
-# the "source" argument shall be of type "CustomerSource".
-# Likewise, all field resolvers that should resolve to a GraphQL "Customer",
-# the return type shall be of TypeScript type "CustomerSource".
-# "CustomerSource" shall be imported from "../types"
-# (relative to the location of the generated code).
-type Customer @ts(type: "CustomerSource" from: "../types") {
-  ...
+type Customer @ts(type: "DbCustomer", from: "../db-types") {
+  contracts: [Contract!]
 }
 ```
 
+Th `@ts` directive above states:
+
+> In all field resolvers of the `Customer` resolver,
+> the `source` argument shall be of type `DbCustomer`.
+> Likewise, all field resolvers that should resolve to a GraphQL `Customer`,
+> the return type shall be of TypeScript type `DbCustomer`.
+> `DbCustomer` shall be imported from `../db-types`
+> (relative to the location of the generated code).
+
 The `QueryResolver` can now safely _return_ customer data as
-`CustomerSource` objects.
+`DbCustomer` objects.
 In turn, the `CustomerResolver` is then able to resolve the `contracts` field
 by using the internal customer data in a type-safe way,
-because it _receives_ `CustomerSource` objects in the `data`-argument
-of it's resolver functions.
+because it _receives_ `DbCustomer` objects in the `source`-argument
+of it's resolver functions:
+
+```ts
+const resolvers: Resolvers<MyContext> {
+  Query: {
+    customer(_, args, context) {
+      const dbCustomer = context.customerLoader.load(args.id);
+
+      // You can (and must) return a DbCustomer here
+      return dbCustomer;
+    }
+  },
+  Customer: {
+    contracts(source, _, context) {
+      // source is of type DbCustomer
+      return context.contractLoader.loadMany(source.contractIds);
+    }
+  }
+}
+```
 
 Note how almost none of the types in `src/resolvers/*.ts`
-have to be made explicit, which makes the code very readable and
-greatly reduces the chance of programmer errors.
+have to be made explicit, which keeps the code readable and
+less error-prone.
 
 ## Input Type Mapping
 
@@ -65,7 +87,10 @@ the deserializer for `DateTime` always returns a `Date`-object,
 you should add `inputType: "Date"` to your `@ts` directive:
 
 ```gql
-# Field resolvers resolving to GraphQL "DateTime" may return "string | number | Date".
-# Input fields of GraphQL type "DateTime" shall be of TypeScript type "Date".
 scalar DateTime @ts(type: "string | number | Date", inputType: "Date")
 ```
+
+The above `@ts` directive states:
+
+> Field resolvers for GraphQL type `DateTime` may return `string | number | Date`.
+> Input fields of GraphQL type `DateTime` shall be received as TypeScript type `Date`.

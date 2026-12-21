@@ -4,7 +4,7 @@ title: Performance
 
 # Performance
 
-GraphQLade comes with a few built-in performance optimizations.
+GraphQLade comes with built-in performance optimizations (see below).
 Other than that, performance should be optimized at
 resolver level (e.g. [data loader pattern](https://github.com/graphql/dataloader))
 or transport level (e.g. compression, streamed body parsing).

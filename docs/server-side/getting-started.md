@@ -54,7 +54,8 @@ Add an entry under `scripts` of your `package.json`:
 
 ## 5. Define context
 
-Technically optional, but you will almost always need a GraphQL context (instantiated per request):
+Technically optional, but you will almost always need a GraphQL context
+(instantiated per request):
 
 ```ts
 // src/MyContext.ts
@@ -103,7 +104,7 @@ const gqlServer = await GraphQLServer.bootstrap<MyContext>({
   },
 });
 
-// setup web server (express in this case)
+// Set up web server (express in this case)
 const app = express();
 
 app.get('/graphql', gqlServer.http.expressHandler());
@@ -112,8 +113,9 @@ app.post('/graphql', express.json(), gqlServer.http.expressHandler());
 app.listen(3000);
 ```
 
-Koa is also supported via `gqlServer.http.koaHandler()`.
-Other frameworks may call `gqlServer.http.execute(req)` and use the result to form an HTTP response.
+Koa is supported via `gqlServer.http.koaHandler()`.
+Other frameworks may call `gqlServer.http.execute(req)` and use the result
+to form an HTTP response.
 
 ## 8. Start server
 

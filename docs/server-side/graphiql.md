@@ -19,7 +19,7 @@ const gqlServer = await GraphQLServer.bootstrap<GraphQLContext>({
   // ... options ...
 });
 
-// setup web server (express in this case)
+// Set up web server (express in this case)
 const app = express();
 
 app.use('/graphql', express.static(GraphiQL.path()));
