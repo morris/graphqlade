@@ -6,6 +6,7 @@
 - Publish using Node.js 18
 - Switch tests to `node:test`
 - Update dependencies
+- Fix invalid `_stitching.gql` when the schema has no query root type (now defines the root type instead of extending it)
 
 ## 1.9.0
 

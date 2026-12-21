@@ -1,5 +1,12 @@
 import * as fs from 'fs';
-import { buildClientSchema, validate } from 'graphql';
+import {
+  buildClientSchema,
+  DefinitionNode,
+  Kind,
+  OperationTypeNode,
+  parse,
+  validate,
+} from 'graphql';
 import * as path from 'path';
 import { GraphQLIntrospector, IntrospectionRequestFn } from '../introspect';
 import { GraphQLReader } from '../read';
@@ -255,11 +262,69 @@ export class CodeGenerator {
     options: Omit<CodeGeneratorCliOptions, 'watch'>,
   ) {
     if (options.server && options.stitching) {
+      const queryRoot = await this.findQueryRoot(
+        path.join(this.root, this.schema),
+      );
+
       await fs.promises.writeFile(
         path.join(this.root, this.schema, '_stitching.gql'),
-        this.getStitchingDirectiveDefinition(),
+        this.getStitchingDirectiveDefinition(queryRoot),
       );
     }
+  }
+
+  /**
+   * Determines the query root type name (from a `schema { query: ... }`
+   * definition, defaulting to `Query`) and whether a schema document
+   * (excluding the generated _stitching.gql) defines it.
+   * Documents are parsed, so comments and string literals are ignored.
+   */
+  protected async findQueryRoot(
+    dirname: string,
+  ): Promise<{ name: string; defined: boolean }> {
+    const definitions = await this.collectDefinitions(dirname);
+
+    const schemaDefinitions = definitions.filter(
+      (it) => it.kind === Kind.SCHEMA_DEFINITION,
+    );
+    const queryOperation = schemaDefinitions
+      .flatMap((it) => it.operationTypes)
+      .find((it) => it.operation === OperationTypeNode.QUERY);
+    const name = queryOperation?.type.name.value ?? 'Query';
+
+    const defined = definitions.some(
+      (it) => it.kind === Kind.OBJECT_TYPE_DEFINITION && it.name.value === name,
+    );
+
+    return { name, defined };
+  }
+
+  protected async collectDefinitions(
+    dirname: string,
+  ): Promise<DefinitionNode[]> {
+    const entries = await fs.promises.readdir(dirname, {
+      withFileTypes: true,
+    });
+
+    const definitions: DefinitionNode[] = [];
+
+    for (const entry of entries) {
+      const filename = path.join(dirname, entry.name);
+
+      if (entry.isDirectory()) {
+        definitions.push(...(await this.collectDefinitions(filename)));
+      } else if (
+        entry.isFile() &&
+        entry.name !== '_stitching.gql' &&
+        this.reader.isGraphQLFile(entry.name)
+      ) {
+        const document = await this.reader.readFile(filename);
+
+        definitions.push(...parse(document).definitions);
+      }
+    }
+
+    return definitions;
   }
 
   //
@@ -287,7 +352,16 @@ export class CodeGenerator {
 `;
   }
 
-  getStitchingDirectiveDefinition() {
+  getStitchingDirectiveDefinition(
+    queryRoot: { name: string; defined: boolean } = {
+      name: 'Query',
+      defined: true,
+    },
+  ) {
+    const queryType = queryRoot.defined
+      ? `extend type ${queryRoot.name}`
+      : `type ${queryRoot.name}`;
+
     return `directive @key(selectionSet: String!) on OBJECT
 directive @computed(selectionSet: String!) on FIELD_DEFINITION
 directive @merge(
@@ -299,7 +373,7 @@ directive @merge(
 ) on FIELD_DEFINITION
 directive @canonical on OBJECT | INTERFACE | INPUT_OBJECT | UNION | ENUM | SCALAR | FIELD_DEFINITION | INPUT_FIELD_DEFINITION
 
-extend type Query {
+${queryType} {
   _sdl: String!
   _sdlVersion: String!
 }
