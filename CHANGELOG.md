@@ -2,8 +2,16 @@
 
 ## NEXT
 
-- Stop running checks with Node.js 14 and 16
-- Publish using Node.js 18
+- Deprecate some unnecessary public exports:
+  - `DeferredPromise`
+  - `LRUCache`
+  - `isRecord`
+  - `listen`
+  - `toError`
+  - `watchRecursive`
+  - `writeTypeScript`
+- Stop running checks for Node.js 14, 16, 18
+- Publish using Node.js 24
 - Switch tests to `node:test`
 - Update dependencies
 
