@@ -2,6 +2,7 @@
 
 ## NEXT
 
+- Update to GraphiQL v6
 - Deprecate some unnecessary public exports:
   - `DeferredPromise`
   - `LRUCache`

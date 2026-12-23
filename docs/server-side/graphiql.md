@@ -4,9 +4,10 @@ title: GraphiQL
 
 # GraphiQL
 
-GraphQLade ships with a minimal GraphiQL setup;
-just a directory with an `index.html`.
-The path to this directory can be retrieved with `GraphiQL.path()`.
+GraphQLade ships with a minimal GraphiQL setup.
+It's a directory with an `index.html` derived from
+[https://github.com/graphql/graphiql/tree/main/examples/graphiql-cdn](https://github.com/graphql/graphiql/tree/main/examples/graphiql-cdn).
+The path to the directory can be retrieved with `GraphiQL.path()`.
 
 For example:
 
@@ -19,10 +20,18 @@ const gqlServer = await GraphQLServer.bootstrap<GraphQLContext>({
   // ... options ...
 });
 
-// Set up web server (express in this case)
 const app = express();
+const graphiql = express.static(GraphiQL.path());
 
-app.use('/graphql', express.static(GraphiQL.path()));
+app.use('/graphql', (req, res, next) => {
+  if (req.query.query) {
+    // Pass GET /graphql?query=...
+    next();
+  } else {
+    return graphiql(req, res, next);
+  }
+});
+
 app.get('/graphql', gqlServer.http.expressHandler());
 app.post('/graphql', express.json(), gqlServer.http.expressHandler());
 

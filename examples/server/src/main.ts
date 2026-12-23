@@ -23,7 +23,7 @@ export async function main(env: NodeJS.ProcessEnv) {
     createContext() {
       return new MyContext({ pubsub });
     },
-    // web socket specific
+    // Web socket server specific
     connectionInitWaitTimeout: 1000,
     acknowledge(socket, payload) {
       const keys = new Set(Array.isArray(payload?.keys) ? payload?.keys : []);
@@ -40,21 +40,29 @@ export async function main(env: NodeJS.ProcessEnv) {
     },
   });
 
-  // setup web server (express in this case)
+  // Set up web server (express in this case)
   const app = express();
 
   app.use(cors());
   app.use('/', express.static(`${__dirname}/../../client/public`));
-  app.use(
-    '/graphql',
-    express.static(`${__dirname}/../../../src/graphiql/public`),
-  );
+
+  const graphiql = express.static(`${__dirname}/../../../src/graphiql/public`);
+
+  app.use('/graphql', (req, res, next) => {
+    if (req.query.query) {
+      // Pass GET /graphql?query=...
+      next();
+    } else {
+      return graphiql(req, res, next);
+    }
+  });
+
   app.get('/graphql', gqlServer.http.expressHandler());
   app.post('/graphql', express.json(), gqlServer.http.expressHandler());
 
   const server = createServer(app);
 
-  // setup web socket server
+  // Set up web socket server
   const wsServer = new ws.Server({
     server,
     path: '/graphql',
