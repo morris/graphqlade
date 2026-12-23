@@ -14,7 +14,7 @@
 <div class="tsd-comment tsd-typography"><p>query/operationName/variables parser and validator with LRU caching</p>
 </div></section><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/morris/graphqlade/blob/b4bd2eeeaff8f47484888065ee4db92d03ccdb08/src/server/GraphQLExecutionArgsParser.ts#L32">src/server/GraphQLExecutionArgsParser.ts:32</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/morris/graphqlade/blob/f8eeefc09395ecdaef8275f39929b782c4286299/src/server/GraphQLExecutionArgsParser.ts#L34">src/server/GraphQLExecutionArgsParser.ts:34</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -26,7 +26,8 @@
 </div></section>
 <section class="tsd-index-section">
 <h3 class="tsd-index-heading tsd-anchor-link" id="methods">Methods<a href="#methods" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-index-list"><a href="#parse" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>parse</span></a>
+<div class="tsd-index-list"><a href="#isintrospectionerror" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>is<wbr/>Introspection<wbr/>Error</span></a>
+<a href="#parse" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>parse</span></a>
 <a href="#parseoperationname" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>parse<wbr/>Operation<wbr/>Name</span></a>
 <a href="#parsequery" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>parse<wbr/>Query</span></a>
 <a href="#parsevariables" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>parse<wbr/>Variables</span></a>
@@ -47,10 +48,23 @@
 <li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">options</span>: <a href="../interfaces/GraphQLExecutionArgsParserOptions.html" class="tsd-signature-type tsd-kind-interface">GraphQLExecutionArgsParserOptions</a></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <a href="" class="tsd-signature-type tsd-kind-class">GraphQLExecutionArgsParser</a></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/morris/graphqlade/blob/b4bd2eeeaff8f47484888065ee4db92d03ccdb08/src/server/GraphQLExecutionArgsParser.ts#L38">src/server/GraphQLExecutionArgsParser.ts:38</a></li></ul></aside></div></li></ul></section></section></details>
+<li>Defined in <a href="https://github.com/morris/graphqlade/blob/f8eeefc09395ecdaef8275f39929b782c4286299/src/server/GraphQLExecutionArgsParser.ts#L44">src/server/GraphQLExecutionArgsParser.ts:44</a></li></ul></aside></div></li></ul></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="methods-1">Methods<a href="#methods-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="isintrospectionerror"><span>is<wbr/>Introspection<wbr/>Error</span><a href="#isintrospectionerror" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="isintrospectionerror-1"><span class="tsd-kind-call-signature">isIntrospectionError</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">error</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">GraphQLError</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#isintrospectionerror-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">error</span>: <span class="tsd-signature-type">GraphQLError</span></span></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/morris/graphqlade/blob/f8eeefc09395ecdaef8275f39929b782c4286299/src/server/GraphQLExecutionArgsParser.ts#L151">src/server/GraphQLExecutionArgsParser.ts:151</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="parse"><span>parse</span><a href="#parse" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -63,7 +77,7 @@
 <li><span><span class="tsd-kind-parameter">args</span>: <a href="../interfaces/RawExecutionArgs.html" class="tsd-signature-type tsd-kind-interface">RawExecutionArgs</a></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <a href="../types/ParsedExecutionArgs.html" class="tsd-signature-type tsd-kind-type-alias">ParsedExecutionArgs</a></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/morris/graphqlade/blob/b4bd2eeeaff8f47484888065ee4db92d03ccdb08/src/server/GraphQLExecutionArgsParser.ts#L46">src/server/GraphQLExecutionArgsParser.ts:46</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/morris/graphqlade/blob/f8eeefc09395ecdaef8275f39929b782c4286299/src/server/GraphQLExecutionArgsParser.ts#L52">src/server/GraphQLExecutionArgsParser.ts:52</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="parseoperationname"><span>parse<wbr/>Operation<wbr/>Name</span><a href="#parseoperationname" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -76,7 +90,7 @@
 <li><span><span class="tsd-kind-parameter">operationName</span>: <span class="tsd-signature-type">unknown</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/morris/graphqlade/blob/b4bd2eeeaff8f47484888065ee4db92d03ccdb08/src/server/GraphQLExecutionArgsParser.ts#L72">src/server/GraphQLExecutionArgsParser.ts:72</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/morris/graphqlade/blob/f8eeefc09395ecdaef8275f39929b782c4286299/src/server/GraphQLExecutionArgsParser.ts#L78">src/server/GraphQLExecutionArgsParser.ts:78</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="parsequery"><span>parse<wbr/>Query</span><a href="#parsequery" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -89,7 +103,7 @@
 <li><span><span class="tsd-kind-parameter">query</span>: <span class="tsd-signature-type">unknown</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">DocumentNode</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/morris/graphqlade/blob/b4bd2eeeaff8f47484888065ee4db92d03ccdb08/src/server/GraphQLExecutionArgsParser.ts#L55">src/server/GraphQLExecutionArgsParser.ts:55</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/morris/graphqlade/blob/f8eeefc09395ecdaef8275f39929b782c4286299/src/server/GraphQLExecutionArgsParser.ts#L61">src/server/GraphQLExecutionArgsParser.ts:61</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="parsevariables"><span>parse<wbr/>Variables</span><a href="#parsevariables" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -102,7 +116,7 @@
 <li><span><span class="tsd-kind-parameter">variables</span>: <span class="tsd-signature-type">unknown</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Record</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/morris/graphqlade/blob/b4bd2eeeaff8f47484888065ee4db92d03ccdb08/src/server/GraphQLExecutionArgsParser.ts#L89">src/server/GraphQLExecutionArgsParser.ts:89</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/morris/graphqlade/blob/f8eeefc09395ecdaef8275f39929b782c4286299/src/server/GraphQLExecutionArgsParser.ts#L95">src/server/GraphQLExecutionArgsParser.ts:95</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="validate"><span>validate</span><a href="#validate" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -116,7 +130,7 @@
 <li><span><span class="tsd-kind-parameter">args</span>: <a href="../types/ParsedExecutionArgs.html" class="tsd-signature-type tsd-kind-type-alias">ParsedExecutionArgs</a></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">GraphQLError</span><span class="tsd-signature-symbol">[]</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/morris/graphqlade/blob/b4bd2eeeaff8f47484888065ee4db92d03ccdb08/src/server/GraphQLExecutionArgsParser.ts#L117">src/server/GraphQLExecutionArgsParser.ts:117</a></li></ul></aside></div></li></ul></section></section></details></div>
+<li>Defined in <a href="https://github.com/morris/graphqlade/blob/f8eeefc09395ecdaef8275f39929b782c4286299/src/server/GraphQLExecutionArgsParser.ts#L123">src/server/GraphQLExecutionArgsParser.ts:123</a></li></ul></aside></div></li></ul></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
@@ -134,7 +148,7 @@
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Constructors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Constructors</summary>
 <div><a href="#constructor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Constructor"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a></div></details>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Methods</summary>
-<div><a href="#parse"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>parse</span></a><a href="#parseoperationname"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>parse<wbr/>Operation<wbr/>Name</span></a><a href="#parsequery"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>parse<wbr/>Query</span></a><a href="#parsevariables"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>parse<wbr/>Variables</span></a><a href="#validate"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>validate</span></a></div></details></div></details></div>
+<div><a href="#isintrospectionerror"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>is<wbr/>Introspection<wbr/>Error</span></a><a href="#parse"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>parse</span></a><a href="#parseoperationname"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>parse<wbr/>Operation<wbr/>Name</span></a><a href="#parsequery"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>parse<wbr/>Query</span></a><a href="#parsevariables"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>parse<wbr/>Variables</span></a><a href="#validate"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>validate</span></a></div></details></div></details></div>
 <div class="site-menu">
 <nav class="tsd-navigation"><a href="../index.html">graphqlade</a>
 <ul class="tsd-small-nested-navigation" id="tsd-nav-container">
