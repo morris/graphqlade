@@ -7,6 +7,7 @@ import {
 } from 'graphql';
 import { IncomingHttpHeaders } from 'http';
 import {
+  AllowIntrospectionFn,
   CreateContextFn,
   GraphQLExecutionArgsParser,
   GraphQLExecutionArgsParserOptions,
@@ -30,6 +31,13 @@ export interface GraphQLHttpServerOptions<TContext> {
    * Function to create context from HTTP headers.
    */
   createContext: CreateContextFn<TContext>;
+
+  /**
+   * Callback to decide whether to allow introspection.
+   * If omitted, introspection is always allowed.
+   * Note that the default behavior will change in the next major version.
+   */
+  allowIntrospection?: AllowIntrospectionFn<TContext>;
 
   /**
    * Overrides execution args parser.
@@ -63,11 +71,15 @@ export interface GraphQLHttpServerResponse<TContext> {
 export class GraphQLHttpServer<TContext> {
   public readonly schema: GraphQLSchema;
   public readonly createContext: CreateContextFn<TContext>;
+  public readonly allowIntrospection: AllowIntrospectionFn<TContext>;
   public readonly parser: GraphQLExecutionArgsParser;
 
   constructor(options: GraphQLHttpServerOptions<TContext>) {
     this.schema = options.schema;
     this.createContext = options.createContext;
+    this.allowIntrospection = options.allowIntrospection
+      ? options.allowIntrospection
+      : () => true;
     this.parser =
       options.parser ?? new GraphQLExecutionArgsParser(options.parserOptions);
   }
@@ -160,8 +172,18 @@ export class GraphQLHttpServer<TContext> {
 
     try {
       const errors = this.validate(request, args);
+      const errorCount = errors.length;
+      let introspectionErrorCount = 0;
 
-      if (errors.length > 0) {
+      for (let i = 0; i < errorCount; ++i) {
+        if (errors[i].extensions?.introspection) {
+          ++introspectionErrorCount;
+        }
+      }
+
+      if (errorCount > 0 && introspectionErrorCount === 0) {
+        // We have validation errors without introspection attempt;
+        // reject early.
         return {
           status: 400,
           headers: {},
@@ -170,6 +192,33 @@ export class GraphQLHttpServer<TContext> {
       }
 
       const context = await this.createContext({ ...request, ...args });
+
+      if (introspectionErrorCount > 0) {
+        const allowIntrospection = await this.allowIntrospection(context);
+
+        if (allowIntrospection) {
+          if (errorCount > introspectionErrorCount) {
+            // Introspection is allowed but we have additional validation errors;
+            // reject only with non-introspection errors.
+            return {
+              status: 400,
+              headers: {},
+              body: {
+                errors: errors.filter(
+                  (error) => !error.extensions?.introspection,
+                ),
+              },
+            };
+          }
+        } else {
+          // Introspection is denied; reject.
+          return {
+            status: 400,
+            headers: {},
+            body: { errors },
+          };
+        }
+      }
 
       const body = await execute({
         schema: this.schema,

@@ -8,7 +8,11 @@ describe('The GraphQLHttpServer', () => {
   let gqlServer: GraphQLServer<MyContext>;
 
   before(async () => {
-    gqlServer = await bootstrapExample();
+    gqlServer = await bootstrapExample({
+      allowIntrospection(context) {
+        return typeof context.authorization === 'string';
+      },
+    });
   });
 
   it('should be able to handle POST GraphQL requests', async () => {
@@ -116,6 +120,83 @@ describe('The GraphQLHttpServer', () => {
       headers: {},
       body: {
         errors: [{ message: 'Cannot query field "invalid" on type "Query".' }],
+      },
+    });
+  });
+
+  it('should support denying introspection', async () => {
+    const response = await gqlServer.http.execute({
+      method: 'POST',
+      headers: {},
+      body: {
+        query: `{ __schema { queryType { name } } }`,
+      },
+    });
+
+    assert.deepStrictEqual(formatForAssertion(response), {
+      status: 400,
+      headers: {},
+      body: {
+        errors: [
+          {
+            message:
+              'GraphQL introspection has been disabled, but the requested query contained the field "__schema".',
+          },
+          {
+            message:
+              'GraphQL introspection has been disabled, but the requested query contained the field "queryType".',
+          },
+        ],
+      },
+    });
+  });
+
+  it('should support allowing introspection', async () => {
+    const response = await gqlServer.http.execute({
+      method: 'POST',
+      headers: {
+        authorization: 'any',
+      },
+      body: {
+        query: `{ __schema { queryType { name } } }`,
+      },
+    });
+
+    delete response.context;
+
+    assert.deepStrictEqual(formatForAssertion(response), {
+      status: 200,
+      headers: {},
+      body: {
+        data: {
+          __schema: {
+            queryType: {
+              name: 'Query',
+            },
+          },
+        },
+      },
+    });
+  });
+
+  it('should support allowing introspection in presence of other validation errors', async () => {
+    const response = await gqlServer.http.execute({
+      method: 'POST',
+      headers: {
+        authorization: 'any',
+      },
+      body: {
+        query: `{ __schema { queryType { name } } unknown }`,
+      },
+    });
+
+    delete response.context;
+
+    assert.deepStrictEqual(formatForAssertion(response), {
+      status: 400,
+      headers: {},
+      body: {
+        errors: [{ message: 'Cannot query field "unknown" on type "Query".' }],
       },
     });
   });

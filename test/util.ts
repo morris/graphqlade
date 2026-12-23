@@ -5,10 +5,12 @@ import WebSocket from 'ws';
 import { MyContext } from '../examples/server/src/MyContext';
 import { main } from '../examples/server/src/main';
 import { resolvers } from '../examples/server/src/resolvers';
-import { GraphQLServer, assert } from '../src';
+import { GraphQLServer, GraphQLServerBootstrapOptions, assert } from '../src';
 import { LoggerLike } from '../src/util/LoggerLike';
 
-export function bootstrapExample() {
+export function bootstrapExample(
+  options?: Partial<GraphQLServerBootstrapOptions<MyContext>>,
+) {
   return GraphQLServer.bootstrap<MyContext>({
     root: `${__dirname}/../examples/server`,
     resolvers,
@@ -16,9 +18,11 @@ export function bootstrapExample() {
       assert(headers);
 
       return new MyContext({
+        authorization: headers.authorization,
         pubsub: new EventEmitter(),
       });
     },
+    ...options,
   });
 }
 

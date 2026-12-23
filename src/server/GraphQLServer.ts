@@ -87,6 +87,10 @@ export type CreateContextFn<TContext> = (
   options: CreateContextFnOptions,
 ) => TContext | Promise<TContext>;
 
+export type AllowIntrospectionFn<TContext> = (
+  context: TContext,
+) => boolean | Promise<boolean>;
+
 export class GraphQLServer<TContext> extends GraphQLSchemaManager<TContext> {
   public readonly http: GraphQLHttpServer<TContext>;
   public readonly ws: GraphQLWebSocketServer<TContext>;

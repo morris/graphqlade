@@ -3,8 +3,10 @@ import {
   ExecutionArgs,
   GraphQLError,
   GraphQLSchema,
+  NoSchemaIntrospectionCustomRule,
   ParseOptions,
   parse,
+  specifiedRules,
   validate,
 } from 'graphql';
 import { assert, cleanOperations, isRecord, limitDepth } from '../util';
@@ -34,6 +36,10 @@ export class GraphQLExecutionArgsParser {
   protected maxDepth?: number;
   protected parseQueryCache: LRUCache<string, DocumentNode>;
   protected validateCache: LRUCache<string, GraphQLError[]>;
+  protected validationRules = [
+    ...specifiedRules,
+    NoSchemaIntrospectionCustomRule,
+  ];
 
   constructor(options?: GraphQLExecutionArgsParserOptions) {
     const { cacheSize, maxDepth, ...parseOptions } = options ?? {};
@@ -116,12 +122,33 @@ export class GraphQLExecutionArgsParser {
 
   validate(schema: GraphQLSchema, args: ParsedExecutionArgs) {
     const cached = this.validateCache.get(args.originalQuery);
+
     if (cached) return cached;
 
-    const errors = validate(schema, args.document) as GraphQLError[];
+    const errors = validate(schema, args.document, this.validationRules, {
+      hideSuggestions: true,
+    }) as GraphQLError[];
+
+    for (let i = 0, l = errors.length; i < l; ++i) {
+      const error = errors[i];
+
+      if (this.isIntrospectionError(error)) {
+        if (error.extensions) {
+          error.extensions.introspection = true;
+        } else {
+          (error.extensions as Record<string, unknown>) = {
+            introspection: true,
+          };
+        }
+      }
+    }
 
     this.validateCache.set(args.originalQuery, errors);
 
     return errors;
+  }
+
+  isIntrospectionError(error: GraphQLError) {
+    return error.message.startsWith('GraphQL introspection has been disabled');
   }
 }

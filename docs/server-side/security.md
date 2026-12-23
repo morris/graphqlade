@@ -9,22 +9,37 @@ For security controls on transport level
 (e.g. HTTP rate limiting and body parsing),
 consult best practices for the web framework in use.
 
-## Max tokens
+## Max Tokens
 
 `parserOptions.maxTokens?: number`
 
 Restricts the number of parse tokens in GraphQL operations to the specified number.
 
-## Max depth
+## Max Depth
 
 `parserOptions.maxDepth?: number`
 
 Restricts the number of levels in GraphQL operations.
 This control is especially important for schemas where circular operations can be constructed.
 
-## Error masking
+## Error Masking
 
 Use `resolverErrorHandler` (see below) to mask error messages from clients.
+
+## Introspection Access Control
+
+`parserOptions.allowIntrospection?: (context: TContext) => boolean`
+
+Callback to decide whether to allow introspection.
+
+Caution: Omitting this option will _always allow_ introspection.
+This behavior will change in the next major version.
+
+Introspection is never allowed via WebSockets.
+
+## No Suggestions
+
+Validation errors never offer suggestions to change the input.
 
 ## Example (Express)
 
@@ -45,6 +60,9 @@ const gqlServer = await GraphQLServer.bootstrap<GraphQLContext>({
 
     // Return client-safe error
     return new Error('Internal server error');
+  },
+  allowIntrospection() {
+    return false;
   },
 });
 

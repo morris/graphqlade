@@ -3,9 +3,11 @@ import { bosses, locations, reviews } from './data';
 import { BossData, LocationData, ReviewData } from './types';
 
 export class MyContext {
-  pubsub: EventEmitter;
+  public authorization?: string;
+  protected pubsub: EventEmitter;
 
-  constructor(options: { pubsub: EventEmitter }) {
+  constructor(options: { authorization?: string; pubsub: EventEmitter }) {
+    this.authorization = options.authorization;
     this.pubsub = options.pubsub;
   }
 
