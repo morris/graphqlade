@@ -2,6 +2,8 @@
 
 ## NEXT
 
+- Add `maxAliases` option
+- Add `maxDirectives` option
 - Allow disabling introspection
 - Disable suggestions in validator
 - Update to GraphiQL v6

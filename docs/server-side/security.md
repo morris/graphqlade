@@ -9,11 +9,11 @@ For security controls on transport level
 (e.g. HTTP rate limiting and body parsing),
 consult best practices for the web framework in use.
 
-## Max Tokens
+## Max Aliases
 
-`parserOptions.maxTokens?: number`
+`parserOptions.maxAliases?: number`
 
-Restricts the number of parse tokens in GraphQL operations to the specified number.
+Restricts the number of aliases in GraphQL operations.
 
 ## Max Depth
 
@@ -21,6 +21,18 @@ Restricts the number of parse tokens in GraphQL operations to the specified numb
 
 Restricts the number of levels in GraphQL operations.
 This control is especially important for schemas where circular operations can be constructed.
+
+## Max Directives
+
+`parserOptions.maxDirectives?: number`
+
+Restricts the number of directives in GraphQL operations.
+
+## Max Lexical Tokens
+
+`parserOptions.maxLexicalTokens?: number`
+
+Restricts the number of parse tokens in GraphQL operations to the specified number.
 
 ## Error Masking
 

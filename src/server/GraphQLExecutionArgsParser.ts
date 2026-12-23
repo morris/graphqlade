@@ -11,9 +11,13 @@ import {
 } from 'graphql';
 import { assert, cleanOperations, isRecord, limitDepth } from '../util';
 import { LRUCache } from '../util/LRUCache';
+import { limitAliases } from '../util/limitAliases';
+import { limitDirectives } from '../util/limitDirectives';
 
 export interface GraphQLExecutionArgsParserOptions extends ParseOptions {
   cacheSize?: number;
+  maxAliases?: number;
+  maxDirectives?: number;
   maxDepth?: number;
 }
 
@@ -33,7 +37,9 @@ export type ParsedExecutionArgs = Pick<
  */
 export class GraphQLExecutionArgsParser {
   protected parseOptions: ParseOptions;
+  protected maxAliases?: number;
   protected maxDepth?: number;
+  protected maxDirectives?: number;
   protected parseQueryCache: LRUCache<string, DocumentNode>;
   protected validateCache: LRUCache<string, GraphQLError[]>;
   protected validationRules = [
@@ -42,9 +48,12 @@ export class GraphQLExecutionArgsParser {
   ];
 
   constructor(options?: GraphQLExecutionArgsParserOptions) {
-    const { cacheSize, maxDepth, ...parseOptions } = options ?? {};
+    const { cacheSize, maxAliases, maxDepth, maxDirectives, ...parseOptions } =
+      options ?? {};
     this.parseOptions = parseOptions;
+    this.maxAliases = maxAliases;
     this.maxDepth = maxDepth;
+    this.maxDirectives = maxDirectives;
     this.parseQueryCache = new LRUCache(cacheSize ?? 50);
     this.validateCache = new LRUCache(cacheSize ?? 50);
   }
@@ -65,6 +74,14 @@ export class GraphQLExecutionArgsParser {
     if (cached) return cached;
 
     const document = cleanOperations(parse(query, this.parseOptions));
+
+    if (this.maxAliases) {
+      limitAliases(document, this.maxAliases);
+    }
+
+    if (this.maxDirectives) {
+      limitDirectives(document, this.maxDirectives);
+    }
 
     if (this.maxDepth) {
       limitDepth(document, this.maxDepth);

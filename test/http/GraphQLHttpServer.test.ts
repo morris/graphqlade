@@ -12,6 +12,10 @@ describe('The GraphQLHttpServer', () => {
       allowIntrospection(context) {
         return typeof context.authorization === 'string';
       },
+      parserOptions: {
+        maxAliases: 3,
+        maxDirectives: 3,
+      },
     });
   });
 
@@ -197,6 +201,56 @@ describe('The GraphQLHttpServer', () => {
       headers: {},
       body: {
         errors: [{ message: 'Cannot query field "unknown" on type "Query".' }],
+      },
+    });
+  });
+
+  it('supports max aliases', async () => {
+    const response = await gqlServer.http.execute({
+      method: 'POST',
+      headers: {},
+      body: {
+        query: `{
+          a: praise
+          b: praise
+          c: praise
+          d: praise
+        }`,
+      },
+    });
+
+    delete response.context;
+
+    assert.deepStrictEqual(formatForAssertion(response), {
+      status: 400,
+      headers: {},
+      body: {
+        errors: [{ message: 'Invalid query, exceeds max aliases' }],
+      },
+    });
+  });
+
+  it('supports max directives', async () => {
+    const response = await gqlServer.http.execute({
+      method: 'POST',
+      headers: {},
+      body: {
+        query: `{
+          praise @test
+          praise @test
+          praise @test
+          praise @test
+        }`,
+      },
+    });
+
+    delete response.context;
+
+    assert.deepStrictEqual(formatForAssertion(response), {
+      status: 400,
+      headers: {},
+      body: {
+        errors: [{ message: 'Invalid query, exceeds max directives' }],
       },
     });
   });
